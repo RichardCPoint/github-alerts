@@ -1,0 +1,11 @@
+{
+	"useTabs": true,
+	"overrides": [
+		{
+			"files": "package.json",
+			"options": {
+				"useTabs": false
+			}
+		}
+	]
+}

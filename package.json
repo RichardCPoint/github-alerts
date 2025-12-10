@@ -1,0 +1,24 @@
+{
+  "name": "github-alerts",
+  "type": "module",
+  "packageManager": "yarn@4.10.3",
+  "scripts": {
+    "build": "tsc",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "start": "tsx src/index.ts",
+    "watch": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@octokit/graphql": "^9.0.3",
+    "dotenv": "^17.2.3",
+    "node-notifier": "^10.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/node-notifier": "^8.0.5",
+    "prettier": "^3.7.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

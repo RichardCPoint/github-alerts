@@ -1,0 +1,30 @@
+# Ignore everything by default:
+/*
+
+# Include source folders:
+!/src
+
+# Include config folders:
+!/.github
+
+# Include formattable files in the root:
+!/*.cjs
+!/*.cts
+!/*.html
+!/*.js
+!/*.json
+!/*.jsx
+!/*.md
+!/*.mjs
+!/*.mts
+!/*.ts
+!/*.tsx
+!/*.yml
+
+# Auto-generated files
+build
+**/mockServiceWorker.js
+generated
+eslint-suppressions.json
+playwright-report
+test-results
