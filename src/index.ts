@@ -207,6 +207,14 @@ const PR_QUERY = `
   }
 `;
 
+const IGNORED_AUTHORS = new Set(["claude"]);
+
+function shouldIgnoreAuthor(login: string | undefined, username: string): boolean {
+	if (!login) return false;
+	if (login === username) return true;
+	return IGNORED_AUTHORS.has(login);
+}
+
 function extractEvents(data: SearchResponse, since: Date): PREvent[] {
 	const events: PREvent[] = [];
 	const username = data.viewer.login;
@@ -219,7 +227,7 @@ function extractEvents(data: SearchResponse, since: Date): PREvent[] {
 		// Process reviews
 		for (const review of pr.reviews.nodes) {
 			if (
-				review.author?.login !== username &&
+				!shouldIgnoreAuthor(review.author?.login, username) &&
 				review.submittedAt &&
 				new Date(review.submittedAt) > since
 			) {
@@ -239,7 +247,7 @@ function extractEvents(data: SearchResponse, since: Date): PREvent[] {
 		// Process PR comments (issue comments)
 		for (const comment of pr.comments.nodes) {
 			if (
-				comment.author?.login !== username &&
+				!shouldIgnoreAuthor(comment.author?.login, username) &&
 				new Date(comment.createdAt) > since
 			) {
 				events.push({
@@ -259,7 +267,7 @@ function extractEvents(data: SearchResponse, since: Date): PREvent[] {
 		for (const thread of pr.reviewThreads.nodes) {
 			for (const comment of thread.comments.nodes) {
 				if (
-					comment.author?.login !== username &&
+					!shouldIgnoreAuthor(comment.author?.login, username) &&
 					new Date(comment.createdAt) > since
 				) {
 					events.push({
